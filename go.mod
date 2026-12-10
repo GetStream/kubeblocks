@@ -2,6 +2,8 @@ module github.com/apecloud/kubeblocks
 
 go 1.26.0
 
+toolchain go1.27.5
+
 require (
 	cuelang.org/go v0.8.0
 	github.com/DATA-DOG/go-sqlmock v1.5.0
