@@ -170,7 +170,7 @@ func (r *realGraphClient) DependOn(dag *graph.DAG, object client.Object, depende
 		// d == nil can't tell if d is (*T)(nil)
 		// e.g. `var d *corev1.Pod`
 		value := reflect.ValueOf(d)
-		if d == nil || (value.Kind() == reflect.Ptr && value.IsNil()) {
+		if d == nil || (value.Kind() == reflect.Pointer && value.IsNil()) {
 			continue
 		}
 		v := r.FindMatchedVertex(dag, d)

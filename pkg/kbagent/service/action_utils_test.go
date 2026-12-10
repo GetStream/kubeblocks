@@ -69,6 +69,26 @@ var _ = Describe("action utils", func() {
 		})
 	})
 
+	Context("http action URL", func() {
+		// Why: modules targeting go >= 1.26 reject an unbracketed IPv6 host (urlstrictcolons).
+		It("brackets an IPv6 host so the URL parses", func() {
+			_, u := httpActionMethodNURL(&proto.HTTPAction{Host: "fd00:10:244::5", Port: "3501", Path: "/v1.0/action"})
+			Expect(u).Should(Equal("HTTP://[fd00:10:244::5]:3501/v1.0/action"))
+			_, err := url.Parse(u)
+			Expect(err).ShouldNot(HaveOccurred())
+		})
+
+		It("accepts an IPv6 host that is already bracketed", func() {
+			_, u := httpActionMethodNURL(&proto.HTTPAction{Host: "[fd00:10:244::5]", Port: "3501", Path: "/v1.0/action"})
+			Expect(u).Should(Equal("HTTP://[fd00:10:244::5]:3501/v1.0/action"))
+		})
+
+		It("keeps an IPv4 host as is", func() {
+			_, u := httpActionMethodNURL(&proto.HTTPAction{Host: "10.0.0.5", Port: "3501", Path: "/v1.0/action"})
+			Expect(u).Should(Equal("HTTP://10.0.0.5:3501/v1.0/action"))
+		})
+	})
+
 	wait := func(errChan chan error) {
 		Expect(errChan).ShouldNot(BeNil())
 		err, ok := <-errChan

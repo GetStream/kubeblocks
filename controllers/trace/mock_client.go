@@ -234,7 +234,7 @@ func newZeroObject(obj client.Object) (client.Object, error) {
 
 	// Get the reflect.Type of the original object
 	t := reflect.TypeOf(obj)
-	if t.Kind() != reflect.Ptr {
+	if t.Kind() != reflect.Pointer {
 		return nil, fmt.Errorf("object must be a pointer")
 	}
 

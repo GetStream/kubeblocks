@@ -106,7 +106,7 @@ func buildOrderedVertices(transCtx *transformContext, currentTree *ObjectTree, d
 	ctx := transCtx.GetContext()
 	getStatusField := func(obj client.Object) interface{} {
 		objValue := reflect.ValueOf(obj)
-		if objValue.Kind() != reflect.Ptr || objValue.Elem().Kind() != reflect.Struct {
+		if objValue.Kind() != reflect.Pointer || objValue.Elem().Kind() != reflect.Struct {
 			return nil
 		}
 		field := objValue.Elem().FieldByName("Status")
