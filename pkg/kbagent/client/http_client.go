@@ -25,14 +25,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
+	"strconv"
 
 	"github.com/apecloud/kubeblocks/pkg/constant"
 	"github.com/apecloud/kubeblocks/pkg/kbagent/proto"
-)
-
-const (
-	urlTemplate = "http://%s:%d%s"
 )
 
 type httpClient struct {
@@ -61,7 +59,7 @@ func (c *httpClient) Action(ctx context.Context, req proto.ActionRequest) (proto
 		return rsp, err
 	}
 
-	url := fmt.Sprintf(urlTemplate, c.host, c.port, proto.ServiceAction.URI)
+	url := fmt.Sprintf("http://%s%s", net.JoinHostPort(c.host, strconv.Itoa(int(c.port))), proto.ServiceAction.URI)
 	payload, err := c.request(ctx, http.MethodPost, url, bytes.NewReader(data))
 	if err != nil {
 		return rsp, err

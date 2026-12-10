@@ -347,7 +347,7 @@ func httpActionMethodNURL(action *kbaproto.HTTPAction) (string, string) {
 	if len(action.Path) > 0 {
 		path = action.Path
 	}
-	return method, fmt.Sprintf("%s://%s:%s%s", scheme, host, action.Port, path)
+	return method, fmt.Sprintf("%s://%s%s", scheme, net.JoinHostPort(host, action.Port), path)
 }
 
 func grpcActionCallX(ctx context.Context, cancel context.CancelFunc,
