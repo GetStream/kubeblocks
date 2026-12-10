@@ -111,7 +111,7 @@ func TestReconciled(t *testing.T) {
 
 func TestResultToP(t *testing.T) {
 	res, _ := ResultToP(reconcile.Result{}, nil)
-	if reflect.ValueOf(res).Kind() != reflect.Ptr {
+	if reflect.ValueOf(res).Kind() != reflect.Pointer {
 		t.Error("Expect to get a pointer type, got:", reflect.ValueOf(res).Kind())
 	}
 }

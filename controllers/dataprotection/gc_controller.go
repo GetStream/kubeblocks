@@ -99,8 +99,8 @@ func (r *GCReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Re
 	}
 
 	reqCtx.Log.V(1).Info("gc reconcile", "backup", req.String(),
-		"phase", backup.Status.Phase, "expiration", backup.Status.Expiration)
-	reqCtx.Log = reqCtx.Log.WithValues("expiration", backup.Status.Expiration)
+		"phase", backup.Status.Phase, "expiration", fmt.Sprint(backup.Status.Expiration))
+	reqCtx.Log = reqCtx.Log.WithValues("expiration", fmt.Sprint(backup.Status.Expiration))
 
 	now := r.clock.Now()
 	if backup.Status.Expiration == nil || backup.Status.Expiration.After(now) {

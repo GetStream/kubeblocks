@@ -95,7 +95,7 @@ func (accessor *unstructuredAccessor) visitValueType(v reflect.Value, t reflect.
 }
 
 func (accessor *unstructuredAccessor) visitArray(v reflect.Value, t reflect.Type, parent, cur string) error {
-	if v.Kind() == reflect.Ptr {
+	if v.Kind() == reflect.Pointer {
 		if v.IsNil() {
 			return nil
 		}
@@ -113,7 +113,7 @@ func (accessor *unstructuredAccessor) visitArray(v reflect.Value, t reflect.Type
 
 func (accessor *unstructuredAccessor) visitMap(v reflect.Value, t reflect.Type, parent string) error {
 	// return if empty
-	if v.Kind() == reflect.Ptr {
+	if v.Kind() == reflect.Pointer {
 		if v.IsNil() {
 			return nil
 		}

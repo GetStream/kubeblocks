@@ -558,7 +558,7 @@ func checkUniqueItemWithValue(slice any, fieldName string, val any) bool {
 	lookupTable := make(map[any]bool)
 	for i := 0; i < sliceValue.Len(); i++ {
 		item := sliceValue.Index(i)
-		if item.Kind() == reflect.Ptr {
+		if item.Kind() == reflect.Pointer {
 			item = item.Elem()
 		}
 		if item.Kind() != reflect.Struct {

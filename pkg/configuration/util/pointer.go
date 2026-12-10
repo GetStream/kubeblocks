@@ -22,7 +22,7 @@ package util
 import "reflect"
 
 func ToPointer[T any](v T) *T {
-	if reflect.ValueOf(v).Kind() == reflect.Ptr {
+	if reflect.ValueOf(v).Kind() == reflect.Pointer {
 		panic("v is already a pointer")
 	}
 	return &v

@@ -136,7 +136,7 @@ func IsObjectDeleting(object client.Object) bool {
 
 func IsObjectUpdating(object client.Object) bool {
 	value := reflect.ValueOf(object)
-	if value.Kind() == reflect.Ptr {
+	if value.Kind() == reflect.Pointer {
 		value = value.Elem()
 	}
 	if value.Kind() != reflect.Struct {
@@ -163,7 +163,7 @@ func IsObjectStatusUpdating(object client.Object) bool {
 
 func IsReconciliationPaused(object client.Object) bool {
 	value := reflect.ValueOf(object)
-	if value.Kind() == reflect.Ptr {
+	if value.Kind() == reflect.Pointer {
 		value = value.Elem()
 	}
 	if value.Kind() != reflect.Struct {
@@ -177,7 +177,7 @@ func IsReconciliationPaused(object client.Object) bool {
 	if !paused.IsValid() {
 		return false
 	}
-	if paused.Kind() == reflect.Ptr {
+	if paused.Kind() == reflect.Pointer {
 		paused = paused.Elem()
 	}
 	if !paused.Type().AssignableTo(reflect.TypeOf(true)) {

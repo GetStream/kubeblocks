@@ -43,7 +43,7 @@ func ReadObjectTree[T client.Object](ctx context.Context, reader client.Reader, 
 	// read root object
 	var obj T
 	t := reflect.TypeOf(obj)
-	if t.Kind() == reflect.Ptr {
+	if t.Kind() == reflect.Pointer {
 		t = t.Elem()
 	}
 	rootObj := reflect.New(t).Interface()

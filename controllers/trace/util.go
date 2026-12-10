@@ -785,7 +785,7 @@ func getFieldAsStruct(obj client.Object, fieldName string) (interface{}, error) 
 	objValue := reflect.ValueOf(obj)
 
 	// Check if the object is a pointer to a struct
-	if objValue.Kind() != reflect.Ptr || objValue.Elem().Kind() != reflect.Struct {
+	if objValue.Kind() != reflect.Pointer || objValue.Elem().Kind() != reflect.Struct {
 		return nil, fmt.Errorf("obj must be a pointer to a struct")
 	}
 
@@ -810,7 +810,7 @@ func normalize(obj client.Object) (client.Object, error) {
 		return nil, err
 	}
 	t := reflect.TypeOf(obj)
-	if t.Kind() == reflect.Ptr {
+	if t.Kind() == reflect.Pointer {
 		t = t.Elem()
 	}
 	newObj := reflect.New(t).Interface().(client.Object)
